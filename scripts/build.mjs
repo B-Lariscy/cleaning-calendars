@@ -167,10 +167,11 @@ async function main() {
       }
     }
     // Completed-cleanings log: append-only (kept ~400 days) so pay can be computed even after feeds drop old stays.
+    // Do not bill "Blocked" ranges (owner blocks, cancelled leftovers). They can still show on the calendar.
     const merged = merge(Object.values(cache.feeds).flatMap(c => c.events.map(e => ({ ...e, unit: c.unit }))));
-    const completed = ((prev && prev.completed) || []).filter(c => c.end >= addDays(todayNY, -400));
+    const completed = ((prev && prev.completed) || []).filter(c => c.end >= addDays(todayNY, -400) && c.source !== 'Blocked');
     for (const s of merged) {
-      if (s.type !== 'stay' || s.end > todayNY) continue;
+      if (s.type !== 'stay' || s.end > todayNY || s.source === 'Blocked') continue;
       if (completed.some(c => c.unit === s.unit && c.end === s.end)) continue;
       const u = unitById[s.unit];
       // don't double count when a "Blocked" mirror later becomes a labeled booking on a linked unit (or vice versa)

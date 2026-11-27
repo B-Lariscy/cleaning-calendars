@@ -141,7 +141,9 @@
     (state.payments || []).forEach(function (p) { (p.cleanings || []).forEach(function (i) { paidC[i] = p; }); (p.extras || []).forEach(function (i) { paidX[i] = p; }); });
     var map = {};
     (D().completed || []).concat(D().stays.filter(function (s) { return s.type === 'stay' && s.end <= today; })).forEach(function (s) {
-      if (s.end <= through) return; map[s.unit + '|' + s.end] = s;
+      if (s.end <= through) return;
+      if (s.source === 'Blocked') return;
+      map[s.unit + '|' + s.end] = s;
     });
     var items = Object.keys(map).map(function (id) { return { id: id, s: map[id] }; }).sort(function (a, b) { return a.s.end.localeCompare(b.s.end); });
     var unpaid = items.filter(function (i) { return !paidC[i.id] && !(state.crossoffs || {})[i.id] && !isSkipped(i.id); });
