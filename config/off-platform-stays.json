@@ -1,0 +1,11 @@
+{
+  "_help": "Confirmed off-platform stays (Hostaway, direct, etc.) that Airbnb only shows as blocked/not available. These are billed as cleanings. Add a row when a Hostaway/direct booking is confirmed. Do not list true owner blocks here.",
+  "stays": [
+    {
+      "unit": "marble-keepers",
+      "start": "2026-11-23",
+      "end": "2026-11-24",
+      "source": "Hostaway"
+    }
+  ]
+}

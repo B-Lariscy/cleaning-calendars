@@ -5,7 +5,7 @@ Self-updating cleaning schedules for cleaners, built from Airbnb/Vrbo iCal feeds
 - Pages: `/season/` and `/madison/`
 - Unit/property setup: `config/units.json` (no secrets in it)
 - Feed links are stored ONLY as GitHub Actions secrets (names in `config/units.json` → `feeds[].secret`). A feed with no secret is skipped.
-- Only unit, check-in date, checkout date and source (Airbnb / Vrbo / Blocked) are published. `scripts/check-output.sh` fails the build if anything else leaks.
+- Only unit, check-in date, checkout date and source (Airbnb / Vrbo / Hostaway / Blocked) are published. `scripts/check-output.sh` fails the build if anything else leaks.
 - If a feed fails, the previous good data for that feed is kept.
 
 ## Add a missing calendar
@@ -15,6 +15,13 @@ Self-updating cleaning schedules for cleaners, built from Airbnb/Vrbo iCal feeds
 
 All planned feeds are already listed in `config/units.json` and in the workflow's `env:` block, so for those only step 2 is needed.
 A brand-new listing: add the unit to `units`, one line to `feeds` in `config/units.json`, and one `NAME: ${{ secrets.NAME }}` line in `.github/workflows/deploy.yml`.
+
+## Off-platform / Hostaway stays
+Hostaway and other direct bookings usually appear on the Airbnb iCal feed only as blocked / “not available,” which looks the same as an owner block. Unmatched short blocks are shown on the calendar but are **not** billed automatically.
+
+Confirmed off-platform stays go in `config/off-platform-stays.json` (unit, start, end, source). They are added to the completed-cleanings log and the pay bill. Do not list true owner blocks there.
+
+A Hostaway (or Madison Vrbo) iCal feed would distinguish these automatically; add it as a GitHub secret and a `feeds` line if one becomes available.
 
 ## Pay tracker, cross-offs, refunds (owner mode)
 - Season's bill uses per-unit rates: Camp Up $70, Camp Down $70, Hayes $70, and the Camp Street whole house (Grand Gathering = upstairs + downstairs together) $140 per cleaning — for completed cleanings (checkout day ≤ today ET) since tracking started / not yet paid, minus crossed-off and skipped ones, plus unskipped extras.

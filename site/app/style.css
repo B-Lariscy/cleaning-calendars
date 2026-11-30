@@ -16,7 +16,7 @@ main{max-width:720px;margin:0 auto;padding:0 12px 24px}
 .card .where{font-size:18px;font-weight:600;margin-top:2px}
 .card .meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;align-items:center}
 .pill{display:inline-block;font-size:13px;font-weight:700;padding:3px 9px;border-radius:999px;background:#e5e7eb;color:#374151}
-.pill.Airbnb{background:#ffe4e6;color:#be123c}.pill.Vrbo{background:#dbeafe;color:#1d4ed8}.pill.Blocked{background:#e5e7eb;color:#374151}
+.pill.Airbnb{background:#ffe4e6;color:#be123c}.pill.Vrbo{background:#dbeafe;color:#1d4ed8}.pill.Hostaway{background:#ccfbf1;color:#0f766e}.pill.Blocked{background:#e5e7eb;color:#374151}
 .next{margin-top:8px;font-size:16px}
 .next b{color:#166534}
 .sameday{display:block;margin-top:10px;background:#dc2626;color:#fff;font-weight:900;font-size:17px;padding:10px 12px;border-radius:10px;text-align:center;letter-spacing:.02em}

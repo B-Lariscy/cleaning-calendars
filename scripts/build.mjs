@@ -21,6 +21,21 @@ const addDays = (d, n) => { const t = new Date(d + 'T00:00:00Z'); t.setUTCDate(t
 const nights = (s, e) => Math.round((Date.parse(e) - Date.parse(s)) / 864e5);
 const unitById = Object.fromEntries(cfg.units.map(u => [u.id, u]));
 
+function loadOffPlatform() {
+  const p = path.join(ROOT, 'config/off-platform-stays.json');
+  if (!fs.existsSync(p)) return [];
+  const j = JSON.parse(fs.readFileSync(p, 'utf8'));
+  const out = [];
+  for (const s of j.stays || []) {
+    if (!s || !s.unit || !s.start || !s.end) continue;
+    if (!unitById[s.unit]) { console.log(`[skip] off-platform stay: unknown unit ${s.unit}`); continue; }
+    const end = s.end > s.start ? s.end : addDays(s.start, 1);
+    out.push({ unit: s.unit, start: s.start, end, kind: 'reserved', source: s.source || 'Hostaway' });
+  }
+  return out;
+}
+
+
 function parseIcs(text) {
   const lines = text.replace(/\r\n/g, '\n').replace(/\n[ \t]/g, '').split('\n');
   const evs = []; let cur = null;
@@ -167,8 +182,11 @@ async function main() {
       }
     }
     // Completed-cleanings log: append-only (kept ~400 days) so pay can be computed even after feeds drop old stays.
-    // Do not bill "Blocked" ranges (owner blocks, cancelled leftovers). They can still show on the calendar.
-    const merged = merge(Object.values(cache.feeds).flatMap(c => c.events.map(e => ({ ...e, unit: c.unit }))));
+    // Do not bill "Blocked" ranges (owner blocks or Hostaway/direct leftovers that only appear as Airbnb blocks).
+    // Confirmed off-platform stays are listed in config/off-platform-stays.json and billed with their source (e.g. Hostaway).
+    const events = Object.values(cache.feeds).flatMap(c => c.events.map(e => ({ ...e, unit: c.unit })))
+      .concat(loadOffPlatform().filter(s => cl.properties.includes(unitById[s.unit].property)));
+    const merged = merge(events);
     const completed = ((prev && prev.completed) || []).filter(c => c.end >= addDays(todayNY, -400) && c.source !== 'Blocked');
     for (const s of merged) {
       if (s.type !== 'stay' || s.end > todayNY || s.source === 'Blocked') continue;
@@ -180,7 +198,6 @@ async function main() {
     }
     completed.sort((a, b) => a.end.localeCompare(b.end));
     cache.completed = completed;
-    const events = Object.values(cache.feeds).flatMap(c => c.events.map(e => ({ ...e, unit: c.unit })));
     const activeUnits = new Set(Object.values(cache.feeds).map(c => c.unit));
     const data = {
       generatedAt: nowIso,
