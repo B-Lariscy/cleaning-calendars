@@ -1382,6 +1382,20 @@
      "detail": "adjustment from earlier payments"
     }
    ]
+  },
+  {
+   "id": "7d0f15ddbb6ec407da1c9956c492cc96d126aa77c85231a162078742ed1df0f7",
+   "date": "2026-12-10",
+   "amount": 20.0,
+   "method": "PayPal",
+   "items": [
+    {
+     "unit": "other",
+     "count": 0,
+     "amount": 20.0,
+     "detail": "batteries"
+    }
+   ]
   }
  ]
 }
