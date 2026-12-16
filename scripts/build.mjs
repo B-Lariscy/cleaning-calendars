@@ -20,6 +20,11 @@ const todayNY = new Intl.DateTimeFormat('en-CA', { timeZone: cfg.timezone }).for
 const addDays = (d, n) => { const t = new Date(d + 'T00:00:00Z'); t.setUTCDate(t.getUTCDate() + n); return t.toISOString().slice(0, 10); };
 const nights = (s, e) => Math.round((Date.parse(e) - Date.parse(s)) / 864e5);
 const unitById = Object.fromEntries(cfg.units.map(u => [u.id, u]));
+// Marblehead standing rule (Branson): a short Airbnb "blocked" range on the Beacons and/or Limestones feeds is a real
+// (Hostaway/direct) turnover and is billable. Both floors blocked with the same checkout date = ONE whole-house Keepers clean;
+// only one floor blocked = that unit's clean. Keepers' own block mirrors the floors, so it is ignored for this.
+const HW_BLOCK = 'Hostaway-block';
+const MARBLE_FLOORS = ['marble-beacons', 'marble-limestones'], MARBLE_WHOLE = 'marble-keepers';
 
 function loadOffPlatform() {
   const p = path.join(ROOT, 'config/off-platform-stays.json');
@@ -115,7 +120,7 @@ function merge(events) {
   const seen = new Set(); const reserved = [];
   for (const e of res) { const k = `${e.unit}|${e.start}|${e.end}`; if (!seen.has(k)) { seen.add(k); reserved.push(e); } }
   const out = reserved.map(e => ({ ...e, type: 'stay' }));
-  const blockedSeen = new Set();
+  const blockedSeen = new Set(); const uncovered = [];
   for (const b of events.filter(e => e.kind === 'blocked')) {
     const bu = unitById[b.unit];
     const n = nights(b.start, b.end);
@@ -132,8 +137,25 @@ function merge(events) {
     }
     if (covered) continue;
     const k = `${b.unit}|${b.start}|${b.end}`; if (blockedSeen.has(k)) continue; blockedSeen.add(k);
+    uncovered.push(b);
+  }
+  // Marblehead: turn uncovered floor blocks into billable turnovers (grouped by checkout date).
+  const derived = [];
+  const floorBlocks = uncovered.filter(b => MARBLE_FLOORS.includes(b.unit));
+  for (const end of [...new Set(floorBlocks.map(b => b.end))]) {
+    const at = floorBlocks.filter(b => b.end === end);
+    const hasB = at.some(b => b.unit === 'marble-beacons'), hasL = at.some(b => b.unit === 'marble-limestones');
+    const start = at.map(b => b.start).sort()[0];
+    if (hasB && hasL) derived.push({ unit: MARBLE_WHOLE, start, end, source: HW_BLOCK, type: 'stay' });
+    else derived.push({ unit: at[0].unit, start, end, source: HW_BLOCK, type: 'stay' });
+  }
+  for (const b of uncovered) {
+    if (MARBLE_FLOORS.includes(b.unit)) continue;
+    // a Keepers block that only mirrors floor blocks already turned into billable stays is replaced by them
+    if (b.unit === MARBLE_WHOLE && derived.some(d => d.start < b.end && d.end > b.start)) continue;
     out.push({ unit: b.unit, start: b.start, end: b.end, source: 'Blocked', type: 'stay' });
   }
+  out.push(...derived);
   // A floor "Blocked" range identical to a block on the whole house (or vice versa) for an unknown booking: keep only the whole-house one
   const final = out.filter(e => {
     if (e.source !== 'Blocked' || e.type !== 'stay') return true;
@@ -193,7 +215,7 @@ async function main() {
     const offNow = loadOffPlatform();
     for (let i = completed.length - 1; i >= 0; i--) {
       const c = completed[i];
-      if (c.source === 'Airbnb' || c.source === 'Vrbo') continue;
+      if (c.source !== 'Hostaway') continue; // only config-origin entries; Hostaway-block entries are feed-derived and kept
       if (!offNow.some(o => o.unit === c.unit && o.start === c.start && o.end === c.end)) completed.splice(i, 1);
     }
     for (const s of merged) {
@@ -202,6 +224,13 @@ async function main() {
       const u = unitById[s.unit];
       // don't double count when a "Blocked" mirror later becomes a labeled booking on a linked unit (or vice versa)
       if (completed.some(c => c.end === s.end && (c.source === 'Blocked' || s.source === 'Blocked') && related(u, unitById[c.unit]))) continue;
+      if (s.source === HW_BLOCK) {
+        // same checkout already logged for a related unit (e.g. an off-platform Keepers entry, or a floor logged before the other floor appeared)
+        const rel = completed.filter(c => c.end === s.end && related(u, unitById[c.unit]));
+        if (rel.some(c => c.source !== HW_BLOCK)) continue;           // real/config entry wins: never double-bill
+        if (rel.some(c => c.unit === MARBLE_WHOLE)) continue;         // whole-house clean already logged
+        for (const c of rel) completed.splice(completed.indexOf(c), 1); // floor-only entry upgraded to whole house
+      }
       completed.push({ unit: s.unit, start: s.start, end: s.end, source: s.source });
     }
     completed.sort((a, b) => a.end.localeCompare(b.end));
