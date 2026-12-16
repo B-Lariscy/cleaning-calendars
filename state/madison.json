@@ -17,6 +17,17 @@
    "extras": [],
    "method": "PayPal",
    "recordedAt": "2026-11-30T06:00:22.000Z"
+  },
+  {
+   "id": "ca60b9a1ceac074c4f1ff6efed9561992777db353c117546d65ea43dd70c067b",
+   "date": "2026-12-16",
+   "amount": 175.0,
+   "cleanings": [
+    "marble-keepers|2026-12-10"
+   ],
+   "extras": [],
+   "method": "PayPal",
+   "recordedAt": "2026-12-16T23:14:12.000Z"
   }
  ],
  "crossoffs": {},
@@ -1394,6 +1405,28 @@
      "count": 0,
      "amount": 20.0,
      "detail": "batteries"
+    }
+   ]
+  },
+  {
+   "id": "ca60b9a1ceac074c4f1ff6efed9561992777db353c117546d65ea43dd70c067b",
+   "date": "2026-12-16",
+   "amount": 175.0,
+   "method": "PayPal",
+   "items": [
+    {
+     "unit": "marble-keepers",
+     "count": 1,
+     "amount": 175.0,
+     "dates": [
+      "2026-12-10"
+     ],
+     "cleanings": [
+      {
+       "date": "2026-12-10",
+       "amount": 175.0
+      }
+     ]
     }
    ]
   }
