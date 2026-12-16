@@ -51,6 +51,20 @@
    "extras": [],
    "method": "PayPal",
    "recordedAt": "2026-12-09T23:15:00.000Z"
+  },
+  {
+   "id": "9d3e6b9936583f150c6924946893a29c05e7f2896e81a1e00989784c63633e5d",
+   "date": "2026-12-15",
+   "amount": 280.0,
+   "cleanings": [
+    "camp-up|2026-12-07",
+    "camp-down|2026-12-13",
+    "camp-up|2026-12-13",
+    "hayes|2026-12-13"
+   ],
+   "extras": [],
+   "method": "PayPal",
+   "recordedAt": "2026-12-16T02:21:45.000Z"
   }
  ],
  "crossoffs": {},
@@ -1175,6 +1189,61 @@
       },
       {
        "date": "2026-12-06",
+       "amount": 70
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "9d3e6b9936583f150c6924946893a29c05e7f2896e81a1e00989784c63633e5d",
+   "date": "2026-12-15",
+   "amount": 280.0,
+   "method": "PayPal",
+   "items": [
+    {
+     "unit": "camp-up",
+     "count": 2,
+     "amount": 140,
+     "dates": [
+      "2026-12-07",
+      "2026-12-13"
+     ],
+     "cleanings": [
+      {
+       "date": "2026-12-07",
+       "amount": 70
+      },
+      {
+       "date": "2026-12-13",
+       "amount": 70
+      }
+     ]
+    },
+    {
+     "unit": "camp-down",
+     "count": 1,
+     "amount": 70,
+     "dates": [
+      "2026-12-13"
+     ],
+     "cleanings": [
+      {
+       "date": "2026-12-13",
+       "amount": 70
+      }
+     ]
+    },
+    {
+     "unit": "hayes",
+     "count": 1,
+     "amount": 70,
+     "dates": [
+      "2026-12-13"
+     ],
+     "cleanings": [
+      {
+       "date": "2026-12-13",
        "amount": 70
       }
      ]
