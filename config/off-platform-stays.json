@@ -6,6 +6,18 @@
       "start": "2026-11-23",
       "end": "2026-11-24",
       "source": "Hostaway"
+    },
+    {
+      "unit": "marble-beacons",
+      "start": "2026-12-07",
+      "end": "2026-12-10",
+      "source": "Hostaway"
+    },
+    {
+      "unit": "marble-limestones",
+      "start": "2026-12-07",
+      "end": "2026-12-10",
+      "source": "Hostaway"
     }
   ]
 }
