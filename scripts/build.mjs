@@ -188,6 +188,14 @@ async function main() {
       .concat(loadOffPlatform().filter(s => cl.properties.includes(unitById[s.unit].property)));
     const merged = merge(events);
     const completed = ((prev && prev.completed) || []).filter(c => c.end >= addDays(todayNY, -400) && c.source !== 'Blocked');
+    // Off-platform stays are config-driven: if one is removed or moved to another unit in config/off-platform-stays.json,
+    // drop its logged completed cleaning so a corrected entry is not double-counted. Feed-sourced cleanings are untouched.
+    const offNow = loadOffPlatform();
+    for (let i = completed.length - 1; i >= 0; i--) {
+      const c = completed[i];
+      if (c.source === 'Airbnb' || c.source === 'Vrbo') continue;
+      if (!offNow.some(o => o.unit === c.unit && o.start === c.start && o.end === c.end)) completed.splice(i, 1);
+    }
     for (const s of merged) {
       if (s.type !== 'stay' || s.end > todayNY || s.source === 'Blocked') continue;
       if (completed.some(c => c.unit === s.unit && c.end === s.end)) continue;
