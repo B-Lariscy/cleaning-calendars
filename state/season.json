@@ -65,6 +65,20 @@
    "extras": [],
    "method": "PayPal",
    "recordedAt": "2026-12-16T02:21:45.000Z"
+  },
+  {
+   "id": "74d04de2e3467a13bc9761c8a576327536c324b3660bc5ee36d2d32c20407d9f",
+   "date": "2026-12-21",
+   "amount": 280.0,
+   "cleanings": [
+    "camp-up|2026-12-14",
+    "camp-up|2026-12-18",
+    "camp-down|2026-12-19",
+    "camp-up|2026-12-20"
+   ],
+   "extras": [],
+   "method": "PayPal",
+   "recordedAt": "2026-12-21T17:20:00.000Z"
   }
  ],
  "crossoffs": {},
@@ -1244,6 +1258,52 @@
      "cleanings": [
       {
        "date": "2026-12-13",
+       "amount": 70
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "74d04de2e3467a13bc9761c8a576327536c324b3660bc5ee36d2d32c20407d9f",
+   "date": "2026-12-21",
+   "amount": 280.0,
+   "method": "PayPal",
+   "items": [
+    {
+     "unit": "camp-up",
+     "count": 3,
+     "amount": 210,
+     "dates": [
+      "2026-12-14",
+      "2026-12-18",
+      "2026-12-20"
+     ],
+     "cleanings": [
+      {
+       "date": "2026-12-14",
+       "amount": 70
+      },
+      {
+       "date": "2026-12-18",
+       "amount": 70
+      },
+      {
+       "date": "2026-12-20",
+       "amount": 70
+      }
+     ]
+    },
+    {
+     "unit": "camp-down",
+     "count": 1,
+     "amount": 70,
+     "dates": [
+      "2026-12-19"
+     ],
+     "cleanings": [
+      {
+       "date": "2026-12-19",
        "amount": 70
       }
      ]
