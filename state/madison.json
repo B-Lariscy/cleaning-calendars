@@ -28,6 +28,18 @@
    "extras": [],
    "method": "PayPal",
    "recordedAt": "2026-12-16T23:14:12.000Z"
+  },
+  {
+   "id": "0476f066874736026ebd6009958b90d6ca105f84f15011a63896dabb6e552b12",
+   "date": "2026-12-27",
+   "amount": 350.0,
+   "cleanings": [
+    "marble-keepers|2026-12-17",
+    "marble-keepers|2026-12-26"
+   ],
+   "extras": [],
+   "method": "PayPal",
+   "recordedAt": "2026-12-27T23:13:37.000Z"
   }
  ],
  "crossoffs": {},
@@ -1424,6 +1436,33 @@
      "cleanings": [
       {
        "date": "2026-12-10",
+       "amount": 175.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "0476f066874736026ebd6009958b90d6ca105f84f15011a63896dabb6e552b12",
+   "date": "2026-12-27",
+   "amount": 350.0,
+   "method": "PayPal",
+   "items": [
+    {
+     "unit": "marble-keepers",
+     "count": 2,
+     "amount": 350.0,
+     "dates": [
+      "2026-12-17",
+      "2026-12-26"
+     ],
+     "cleanings": [
+      {
+       "date": "2026-12-17",
+       "amount": 175.0
+      },
+      {
+       "date": "2026-12-26",
        "amount": 175.0
       }
      ]
