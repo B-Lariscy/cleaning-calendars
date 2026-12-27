@@ -139,7 +139,7 @@
     return out;
   }
 
-  var AIRBNB_COLOR = '#ff9f43', VRBO_COLOR = '#166534';
+  var AIRBNB_COLOR = '#ff8a80', VRBO_COLOR = '#1d4ed8', WHOLE_COLOR = '#fbbf24';
   function platform(source) {
     var v = String(source || '').toLowerCase();
     return v === 'airbnb' ? 'Airbnb' : v === 'vrbo' ? 'Vrbo' : source;
@@ -149,15 +149,16 @@
     if (!s) return 'transparent';
     if (s.type === 'closed') return '#cbd5e1';
     if (s.source === 'Blocked') return '#e2e8f0';
+    if (s.unit === 'camp-whole') return WHOLE_COLOR;
     var p = platform(s.source);
     return p === 'Airbnb' ? AIRBNB_COLOR : p === 'Vrbo' ? VRBO_COLOR : '#e9d5ff';
   }
 
   function labelCandidates(s, multi, showWhole) {
     var src = s.type === 'closed' ? 'Closed' : sourceName(s.source);
+    if (s.unit === 'camp-whole' && isBooking(s)) return [['Whole House'], ['Whole', 'House']];
     var prefix = '';
-    if (showWhole && s.unit === 'camp-whole') prefix = 'Whole House';
-    else if (multi && units[s.unit]) prefix = units[s.unit].short;
+    if (multi && units[s.unit]) prefix = units[s.unit].short;
     var out = [];
     function add(lines) {
       var k = lines.join('|');
@@ -199,7 +200,7 @@
         var width = 'calc(' + (z - a) + ' * (100% - 6 * var(--gg)) / 7 + ' + (endDay - startDay) + ' * var(--gg))';
         var p = platform(s.source);
         var kind = s.type === 'closed' ? 'closed' : s.source === 'Blocked' ? 'blocked' : p === 'Airbnb' ? 'airbnb' : p === 'Vrbo' ? 'vrbo' : 'other';
-        var whole = showWhole && s.unit === 'camp-whole';
+        var whole = s.unit === 'camp-whole' && isBooking(s);
         var cls = 'bar ' + kind + (capL ? ' s' : '') + (capR ? ' e' : '') + (whole ? ' whole-booking' : '');
         var st = '--lane:' + lane + ';left:' + left + ';width:' + width;
         if (s.type !== 'closed') st += ';background:' + segColor(s, row.color);
@@ -223,7 +224,7 @@
 
       function choose(bar, width) {
         var candidates = JSON.parse(bar.getAttribute('data-labels'));
-        var pad = bar.classList.contains('whole-booking') ? 10 : 6;
+        var pad = 6;
         var availW = width - pad, availH = bar.clientHeight - 2;
         var family = getComputedStyle(bar).fontFamily;
         var base = window.innerWidth < 600 ? 11 : 12;
@@ -353,7 +354,7 @@
         // Last resort for an isolated fragment: show the platform name in full,
         // using additional free space if the neighboring days allow it.
         var src = bar.getAttribute('data-source');
-        var lines = bar.classList.contains('whole-booking') ? ['Whole', 'House', src] : [src];
+        var lines = bar.classList.contains('whole-booking') ? ['Whole', 'House'] : [src];
         ctx.font = '700 10px ' + getComputedStyle(bar).fontFamily;
         var need = Math.max.apply(null, lines.map(function (t) { return ctx.measureText(t).width; })) + 8;
         var hardLeft = wr.left, hardRight = wr.right;
@@ -468,7 +469,7 @@
     if (showWhole && units['camp-whole']) rows.push({ color: units['camp-whole'].color, name: 'Whole House', unit: 'camp-whole', stays: whole });
     var title = uid === 'camp-whole' ? 'Whole House' : u.prop === 'camp' ? u.short : u.name;
     var sub = uid === 'camp-whole' ? 'Camp Street – Grand Gathering Estate' : u.prop === 'camp' ? 'Camp Street' : u.propName;
-    return monthHtml('u:' + uid, 'u:' + uid, esc(title), sub, '#0f766e', calendarLegend(rows, showWhole), rows, function (s, d) {
+    return monthHtml('u:' + uid, 'u:' + uid, esc(title), sub, '#0f766e', calendarLegend(rows, u.prop === 'camp'), rows, function (s, d) {
       return rows.some(function (r) { return r.stays.some(function (o) {
         return o.type === 'stay' && o.start === d && units[o.unit] && units[s.unit] && related(units[s.unit], units[o.unit]);
       }); });

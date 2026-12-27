@@ -16,7 +16,7 @@ main{max-width:960px;margin:0 auto;padding:0 12px 24px}
 .card .where{font-size:18px;font-weight:600;margin-top:2px}
 .card .meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;align-items:center}
 .pill{display:inline-block;font-size:13px;font-weight:700;padding:3px 9px;border-radius:999px;background:#e5e7eb;color:#374151}
-.pill.Airbnb{background:#ff9f43;color:#111827}.pill.Vrbo{background:#166534;color:#fff}.pill.Hostaway,.pill.Hostaway-block{background:#ccfbf1;color:#0f766e}.pill.Blocked{background:#e5e7eb;color:#374151}
+.pill.Airbnb{background:#ff8a80;color:#111827}.pill.Vrbo{background:#1d4ed8;color:#fff}.pill.Hostaway,.pill.Hostaway-block{background:#ccfbf1;color:#0f766e}.pill.Blocked{background:#e5e7eb;color:#374151}
 .next{margin-top:8px;font-size:16px}
 .next b{color:#166534}
 .sameday{display:block;margin-top:10px;background:#dc2626;color:#fff;font-weight:900;font-size:17px;padding:10px 12px;border-radius:10px;text-align:center;letter-spacing:.02em}
@@ -47,12 +47,11 @@ main{max-width:960px;margin:0 auto;padding:0 12px 24px}
 .grid{--lane-h:32px;--bar-h:28px}
 .bar{position:absolute;height:var(--bar-h);top:calc(26px + var(--lane) * var(--lane-h));border-radius:0;display:flex;align-items:center;justify-content:center;overflow:hidden;font-weight:700;text-align:center;color:#111827}
 .barlabel{display:flex;flex-direction:column;align-items:center;justify-content:center;white-space:nowrap;flex:none;transform-origin:center}
-.sw.airbnb,.bar.airbnb{background:#ff9f43;color:#111827}
-.sw.vrbo,.bar.vrbo{background:#166534;color:#fff}
+.sw.airbnb,.bar.airbnb{background:#ff8a80;color:#111827}
+.sw.vrbo,.bar.vrbo{background:#1d4ed8;color:#fff}
 .sw.blocked,.bar.blocked{background:#e2e8f0;color:#334155}
 .sw.other,.bar.other{background:#e9d5ff;color:#3b0764}
-.bar.whole-booking,.sw.whole-booking{box-shadow:inset 0 0 0 2px #111827}
-.sw.whole-booking{background:linear-gradient(90deg,#ff9f43 0 50%,#166534 50% 100%)}
+.bar.whole-booking,.sw.whole-booking{background:#fbbf24;color:#111827}
 .legend span{font-weight:600}
 .filters{flex-wrap:wrap}
 @media (max-width:599px){
