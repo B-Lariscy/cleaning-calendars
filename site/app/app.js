@@ -19,6 +19,7 @@
     units = {};
     data.properties.forEach(function (p) { p.units.forEach(function (u) { u.prop = p.id; u.propName = p.name; units[u.id] = u; }); });
     if (filter === 'camp' && units['camp-up']) filter = 'unit:camp-up';
+    if (filter === 'marblehead' && units['marble-beacons']) filter = 'unit:marble-beacons';
     if (filter !== 'all' && !tabOptions().some(function (p) { return p.id === filter; })) filter = 'all';
   }
   function tabOptions() {
@@ -28,17 +29,30 @@
         [['camp-up', 'Camp Up'], ['camp-down', 'Camp Down'], ['camp-whole', 'Whole House']].forEach(function (x) {
           if (units[x[0]]) out.push({ id: 'unit:' + x[0], name: x[1] });
         });
+      } else if (p.id === 'marblehead') {
+        marbleTabs().forEach(function (x) {
+          if (units[x[0]]) out.push({ id: 'unit:' + x[0], name: x[1] });
+        });
       } else out.push(p);
     });
     return out;
   }
+  function marbleTabs() {
+    return [['marble-beacons', 'Beacons'], ['marble-limestones', 'Limestones'], ['marble-keepers', 'Keepers (Whole House)']];
+  }
+  function wholeForFloor(id) {
+    if (isCampFloor(id)) return 'camp-whole';
+    if (id === 'marble-beacons' || id === 'marble-limestones') return 'marble-keepers';
+    return null;
+  }
+  function isWholeHouse(id) { return id === 'camp-whole' || id === 'marble-keepers'; }
   function visible(unitId) {
     var u = units[unitId];
     if (!u) return false;
     if (filter === 'all' || u.prop === filter) return true;
     if (filter.indexOf('unit:') === 0) {
       var id = filter.slice(5);
-      return unitId === id || (isCampFloor(id) && unitId === 'camp-whole');
+      return unitId === id || (wholeForFloor(id) !== null && unitId === wholeForFloor(id));
     }
     return false;
   }
@@ -149,14 +163,14 @@
     if (!s) return 'transparent';
     if (s.type === 'closed') return '#cbd5e1';
     if (s.source === 'Blocked') return '#e2e8f0';
-    if (s.unit === 'camp-whole') return WHOLE_COLOR;
+    if (isWholeHouse(s.unit)) return WHOLE_COLOR;
     var p = platform(s.source);
     return p === 'Airbnb' ? AIRBNB_COLOR : p === 'Vrbo' ? VRBO_COLOR : '#e9d5ff';
   }
 
   function labelCandidates(s, multi, showWhole) {
     var src = s.type === 'closed' ? 'Closed' : sourceName(s.source);
-    if (s.unit === 'camp-whole' && isBooking(s)) return [['Whole House'], ['Whole', 'House']];
+    if (isWholeHouse(s.unit) && isBooking(s)) return [['Whole House'], ['Whole', 'House']];
     var prefix = '';
     if (multi && units[s.unit]) prefix = units[s.unit].short;
     var out = [];
@@ -200,7 +214,7 @@
         var width = 'calc(' + (z - a) + ' * (100% - 6 * var(--gg)) / 7 + ' + (endDay - startDay) + ' * var(--gg))';
         var p = platform(s.source);
         var kind = s.type === 'closed' ? 'closed' : s.source === 'Blocked' ? 'blocked' : p === 'Airbnb' ? 'airbnb' : p === 'Vrbo' ? 'vrbo' : 'other';
-        var whole = s.unit === 'camp-whole' && isBooking(s);
+        var whole = isWholeHouse(s.unit) && isBooking(s);
         var cls = 'bar ' + kind + (capL ? ' s' : '') + (capR ? ' e' : '') + (whole ? ' whole-booking' : '');
         var st = '--lane:' + lane + ';left:' + left + ';width:' + width;
         if (s.type !== 'closed') st += ';background:' + segColor(s, row.color);
@@ -451,9 +465,9 @@
     });
   }
 
-  function calendarLegend(rows, showWhole) {
+  function calendarLegend(rows, showWhole, wholeName) {
     var h = '<span><i class="sw airbnb"></i>Airbnb</span><span><i class="sw vrbo"></i>VRBO</span>';
-    if (showWhole) h += '<span><i class="sw whole-booking"></i>Whole House (Grand Gathering)</span>';
+    if (showWhole) h += '<span><i class="sw whole-booking"></i>Whole House (' + esc(wholeName || 'Grand Gathering') + ')</span>';
     var other = rows.some(function (r) { return r.stays.some(function (s) { return isBooking(s) && platform(s.source) !== 'Airbnb' && platform(s.source) !== 'Vrbo'; }); });
     if (other) h += '<span><i class="sw other"></i>Other booking</span>';
     return h + '<span><i class="sw blocked"></i>blocked</span>';
@@ -461,15 +475,17 @@
 
   function unitCalendar(uid) {
     var u = units[uid], own = unitEvents(uid);
-    var showWhole = isCampFloor(uid);
-    var whole = showWhole && units['camp-whole'] ? unitEvents('camp-whole').filter(isBooking) : [];
+    var wholeId = wholeForFloor(uid);
+    var showWhole = wholeId !== null;
+    var whole = showWhole && units[wholeId] ? unitEvents(wholeId).filter(isBooking) : [];
     var displayed = own.concat(whole);
     own = hideMirrors(own, displayed);
     var rows = [{ color: u.color, name: u.short, unit: uid, stays: own }];
-    if (showWhole && units['camp-whole']) rows.push({ color: units['camp-whole'].color, name: 'Whole House', unit: 'camp-whole', stays: whole });
+    if (showWhole && units[wholeId]) rows.push({ color: units[wholeId].color, name: 'Whole House', unit: wholeId, stays: whole });
     var title = uid === 'camp-whole' ? 'Whole House' : u.prop === 'camp' ? u.short : u.name;
+    if (u.prop === 'marblehead') title = marbleTabs().filter(function (x) { return x[0] === uid; })[0][1];
     var sub = uid === 'camp-whole' ? 'Camp Street – Grand Gathering Estate' : u.prop === 'camp' ? 'Camp Street' : u.propName;
-    return monthHtml('u:' + uid, 'u:' + uid, esc(title), sub, '#0f766e', calendarLegend(rows, u.prop === 'camp'), rows, function (s, d) {
+    return monthHtml('u:' + uid, 'u:' + uid, esc(title), sub, '#0f766e', calendarLegend(rows, u.prop === 'camp' || u.prop === 'marblehead', u.prop === 'marblehead' ? 'Keepers' : 'Grand Gathering'), rows, function (s, d) {
       return rows.some(function (r) { return r.stays.some(function (o) {
         return o.type === 'stay' && o.start === d && units[o.unit] && units[s.unit] && related(units[s.unit], units[o.unit]);
       }); });
@@ -487,13 +503,21 @@
         });
         return;
       }
+      if (p.id === 'marblehead') {
+        marbleTabs().forEach(function (x) {
+          var uid = x[0];
+          if (!units[uid] || (filter !== 'all' && filter !== 'unit:' + uid && filter !== 'marblehead')) return;
+          html += '<div class="prophead"><h3>' + esc(x[1]) + '</h3></div>' + unitCalendar(uid);
+        });
+        return;
+      }
       if (filter !== 'all' && filter !== p.id) return;
       var feeds = (data.feedCals || []).filter(function (f) { return f.property === p.id; });
       var act = feeds.filter(function (f) { return f.active; });
       var activeIds = p.units.filter(function (u) { return act.some(function (f) { return f.unit === u.id; }); }).map(function (u) { return u.id; });
       html += '<div class="prophead"><h3>' + esc(p.name) + '</h3></div>';
       if (!act.length) html += '<div class="cal placeholder"><b>Combined</b><div class="note">No calendar links added yet for ' + esc(p.name) + '.</div></div>';
-      else if (activeIds.length > 1) {
+      else if (activeIds.length > 1 && p.id !== 'jackson') {
         var displayed = [];
         activeIds.forEach(function (uid) { displayed = displayed.concat(unitEvents(uid)); });
         var crow = activeIds.map(function (uid) {

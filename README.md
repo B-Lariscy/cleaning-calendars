@@ -12,6 +12,8 @@ Self-updating cleaning schedules for cleaners, built from Airbnb/Vrbo iCal feeds
 Season's Camp Street tabs are **Camp Up**, **Camp Down**, and **Whole House**. Camp Up and Camp Down also show Whole House bookings, colored amber and labeled as Whole House. These shared bookings retain their original Whole House cleaning and payment key.
 Every calendar combines Airbnb (coral) and VRBO (blue). Camp Street Whole House bookings are amber. Each booking bar contains its booking type, and Camp Street calendars include all three types in the key. VRBO feed slots are prepared for every listing; unset secrets are skipped.
 
+Madison's Marblehead tabs are **Beacons**, **Limestones**, and **Keepers (Whole House)**. Beacons and Limestones also show Keepers Whole House bookings in amber. Jackson Street retains all three Jackson units. These views use the same colors and labels as Season's calendars and do not change cleaning or billing records.
+
 ## Add a missing calendar
 1. Copy the listing's iCal export link (Airbnb: Calendar → Availability → Connect calendars → Export).
 2. `gh secret set FEED_CAMP_UP_AIRBNB -R B-Lariscy/cleaning-calendars` and paste the link (or Settings → Secrets and variables → Actions → New secret).
