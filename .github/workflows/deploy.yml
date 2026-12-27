@@ -39,6 +39,13 @@ jobs:
           FEED_MARBLE_KEEPERS_AIRBNB: ${{ secrets.FEED_MARBLE_KEEPERS_AIRBNB }}
           FEED_MARBLE_BEACONS_AIRBNB: ${{ secrets.FEED_MARBLE_BEACONS_AIRBNB }}
           FEED_MARBLE_LIMESTONES_AIRBNB: ${{ secrets.FEED_MARBLE_LIMESTONES_AIRBNB }}
+          FEED_CAMP_WHOLE_VRBO: ${{ secrets.FEED_CAMP_WHOLE_VRBO }}
+          FEED_JACKSON428_1_VRBO: ${{ secrets.FEED_JACKSON428_1_VRBO }}
+          FEED_JACKSON428_2_VRBO: ${{ secrets.FEED_JACKSON428_2_VRBO }}
+          FEED_JACKSON432_VRBO: ${{ secrets.FEED_JACKSON432_VRBO }}
+          FEED_MARBLE_KEEPERS_VRBO: ${{ secrets.FEED_MARBLE_KEEPERS_VRBO }}
+          FEED_MARBLE_BEACONS_VRBO: ${{ secrets.FEED_MARBLE_BEACONS_VRBO }}
+          FEED_MARBLE_LIMESTONES_VRBO: ${{ secrets.FEED_MARBLE_LIMESTONES_VRBO }}
           PREV_BASE_URL: ${{ steps.pages.outputs.base_url }}
         run: node scripts/build.mjs
       - name: Safety check (no private data in output)

@@ -8,7 +8,7 @@ body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Hel
 .filters{display:flex;gap:8px;overflow-x:auto;padding:10px 12px;background:#fff;border-bottom:1px solid #e5e7eb;position:sticky;top:0;z-index:5}
 .filters button{flex:none;border:2px solid #0f766e;background:#fff;color:#0f766e;border-radius:999px;padding:10px 16px;font-size:16px;font-weight:600;min-height:44px}
 .filters button.on{background:#0f766e;color:#fff}
-main{max-width:720px;margin:0 auto;padding:0 12px 24px}
+main{max-width:960px;margin:0 auto;padding:0 12px 24px}
 .sec{font-size:20px;margin:20px 4px 8px}
 .grp{font-size:15px;text-transform:uppercase;letter-spacing:.05em;color:#6b7280;margin:16px 4px 6px;font-weight:700}
 .card{background:#fff;border-radius:14px;padding:14px 14px 12px;margin:8px 0;box-shadow:0 1px 3px rgba(0,0,0,.08);border-left:8px solid #999}
@@ -16,7 +16,7 @@ main{max-width:720px;margin:0 auto;padding:0 12px 24px}
 .card .where{font-size:18px;font-weight:600;margin-top:2px}
 .card .meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;align-items:center}
 .pill{display:inline-block;font-size:13px;font-weight:700;padding:3px 9px;border-radius:999px;background:#e5e7eb;color:#374151}
-.pill.Airbnb{background:#ffe4e6;color:#be123c}.pill.Vrbo{background:#dbeafe;color:#1d4ed8}.pill.Hostaway,.pill.Hostaway-block{background:#ccfbf1;color:#0f766e}.pill.Blocked{background:#e5e7eb;color:#374151}
+.pill.Airbnb{background:#ff9f43;color:#111827}.pill.Vrbo{background:#166534;color:#fff}.pill.Hostaway,.pill.Hostaway-block{background:#ccfbf1;color:#0f766e}.pill.Blocked{background:#e5e7eb;color:#374151}
 .next{margin-top:8px;font-size:16px}
 .next b{color:#166534}
 .sameday{display:block;margin-top:10px;background:#dc2626;color:#fff;font-weight:900;font-size:17px;padding:10px 12px;border-radius:10px;text-align:center;letter-spacing:.02em}
@@ -42,9 +42,25 @@ main{max-width:720px;margin:0 auto;padding:0 12px 24px}
 .day.turn{box-shadow:inset 0 0 0 2px #dc2626}
 .dn{height:18px;line-height:18px;font-size:13px;font-weight:700;padding-left:5px;display:flex;justify-content:space-between;align-items:center}
 .broom{font-size:15px;line-height:1;padding-right:3px}
-.rowspace{margin-top:3px;height:calc(var(--lanes,1) * 12px)}
+.rowspace{margin-top:3px;height:calc(var(--lanes,1) * var(--lane-h,32px))}
 .lanes{position:absolute;inset:0;pointer-events:none;z-index:1}
-.bar{position:absolute;height:9px;top:calc(26px + var(--lane) * 12px);border-radius:0}
+.grid{--lane-h:32px;--bar-h:28px}
+.bar{position:absolute;height:var(--bar-h);top:calc(26px + var(--lane) * var(--lane-h));border-radius:0;display:flex;align-items:center;justify-content:center;overflow:hidden;font-weight:700;text-align:center;color:#111827}
+.barlabel{display:flex;flex-direction:column;align-items:center;justify-content:center;white-space:nowrap;flex:none;transform-origin:center}
+.sw.airbnb,.bar.airbnb{background:#ff9f43;color:#111827}
+.sw.vrbo,.bar.vrbo{background:#166534;color:#fff}
+.sw.blocked,.bar.blocked{background:#e2e8f0;color:#334155}
+.sw.other,.bar.other{background:#e9d5ff;color:#3b0764}
+.bar.whole-booking,.sw.whole-booking{box-shadow:inset 0 0 0 2px #111827}
+.sw.whole-booking{background:linear-gradient(90deg,#ff9f43 0 50%,#166534 50% 100%)}
+.legend span{font-weight:600}
+.filters{flex-wrap:wrap}
+@media (max-width:599px){
+ .grid{--lane-h:44px;--bar-h:41px}
+ .cal{padding:10px 5px}
+ .filters{gap:6px;padding:8px}
+ .filters button{padding:8px 11px;font-size:15px}
+}
 .bar.s{border-top-left-radius:5px;border-bottom-left-radius:5px}
 .bar.e{border-top-right-radius:5px;border-bottom-right-radius:5px}
 .closed{background:repeating-linear-gradient(45deg,#d1d5db 0 4px,#f3f4f6 4px 8px)}

@@ -259,6 +259,62 @@
       "secret": "FEED_MARBLE_LIMESTONES_AIRBNB",
       "label": "Airbnb Limestones (Ground Floor)",
       "color": "#0284c7"
+    },
+    {
+      "id": "camp-whole-vrbo",
+      "unit": "camp-whole",
+      "source": "Vrbo",
+      "secret": "FEED_CAMP_WHOLE_VRBO",
+      "label": "VRBO Whole House",
+      "color": "#166534"
+    },
+    {
+      "id": "jackson428-1-vrbo",
+      "unit": "jackson428-1",
+      "source": "Vrbo",
+      "secret": "FEED_JACKSON428_1_VRBO",
+      "label": "VRBO 428 1st Fl",
+      "color": "#166534"
+    },
+    {
+      "id": "jackson428-2-vrbo",
+      "unit": "jackson428-2",
+      "source": "Vrbo",
+      "secret": "FEED_JACKSON428_2_VRBO",
+      "label": "VRBO 428 2nd Fl",
+      "color": "#166534"
+    },
+    {
+      "id": "jackson432-vrbo",
+      "unit": "jackson432",
+      "source": "Vrbo",
+      "secret": "FEED_JACKSON432_VRBO",
+      "label": "VRBO 432 Jackson",
+      "color": "#166534"
+    },
+    {
+      "id": "marble-keepers-vrbo",
+      "unit": "marble-keepers",
+      "source": "Vrbo",
+      "secret": "FEED_MARBLE_KEEPERS_VRBO",
+      "label": "VRBO Whole House",
+      "color": "#166534"
+    },
+    {
+      "id": "marble-beacons-vrbo",
+      "unit": "marble-beacons",
+      "source": "Vrbo",
+      "secret": "FEED_MARBLE_BEACONS_VRBO",
+      "label": "VRBO Upstairs",
+      "color": "#166534"
+    },
+    {
+      "id": "marble-limestones-vrbo",
+      "unit": "marble-limestones",
+      "source": "Vrbo",
+      "secret": "FEED_MARBLE_LIMESTONES_VRBO",
+      "label": "VRBO Ground Floor",
+      "color": "#166534"
     }
   ],
   "github": {

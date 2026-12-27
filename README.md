@@ -8,6 +8,10 @@ Self-updating cleaning schedules for cleaners, built from Airbnb/Vrbo iCal feeds
 - Only unit, check-in date, checkout date and source (Airbnb / Vrbo / Hostaway / Blocked) are published. `scripts/check-output.sh` fails the build if anything else leaks.
 - If a feed fails, the previous good data for that feed is kept.
 
+## Calendar tabs and colors
+Season's Camp Street tabs are **Camp Up**, **Camp Down**, and **Whole House**. Camp Up and Camp Down also show Whole House bookings, outlined and labeled as Whole House. These shared bookings retain their original Whole House cleaning and payment key.
+Every calendar combines Airbnb (orange) and VRBO (green), with the platform written inside each booking bar. VRBO feed slots are prepared for every listing; unset secrets are skipped.
+
 ## Add a missing calendar
 1. Copy the listing's iCal export link (Airbnb: Calendar → Availability → Connect calendars → Export).
 2. `gh secret set FEED_CAMP_UP_AIRBNB -R B-Lariscy/cleaning-calendars` and paste the link (or Settings → Secrets and variables → Actions → New secret).
